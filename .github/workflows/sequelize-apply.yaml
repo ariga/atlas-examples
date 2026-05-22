@@ -13,13 +13,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: Setup Atlas
-        uses: ariga/setup-atlas@master
+        uses: ariga/setup-atlas@2f3c785c89a15e1c0d07bcae3900fb5feb969eea # v0
         with:
           cloud-token: ${{ secrets.ATLAS_TOKEN_R85 }}
+      - name: Setup Atlas Action
+        uses: ariga/atlas-action/setup@191eeb4fdf90fb54b85174352627ceef696bfb99 # v1
       - name: Run schema apply
-        uses: ariga/atlas-action/schema/apply@master
+        uses: ariga/atlas-action/schema/apply@191eeb4fdf90fb54b85174352627ceef696bfb99 # v1
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
